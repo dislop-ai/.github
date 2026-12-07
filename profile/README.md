@@ -6,25 +6,28 @@
 </p>
 
 <p align="center">
-  <a href="https://dislop.com">dislop.com</a> ·
-  <a href="https://dislop.com/guides/">Guides</a> ·
+  <a href="https://github.com/dislop-ai/dislop"><strong>Source & CLI</strong></a> ·
+  <a href="https://dislop.com">Browser Workbench</a> ·
   <a href="https://dislop.com/rules/">Rule Catalog</a> ·
-  <a href="https://dislop.com/awesome/">Awesome Anti-Slop</a> ·
+  <a href="https://dislop.com/guides/">Guides</a> ·
   <a href="https://www.npmjs.com/package/dislop">npm</a> ·
   <a href="https://pypi.org/project/dislop/">PyPI</a> ·
-  <a href="https://x.com/dislop_ai">X (@dislop_ai)</a> ·
+  <a href="https://x.com/dislop_ai">@dislop_ai</a> ·
   <a href="https://github.com/dislop-ai/dislop/blob/main/README.zh-CN.md">Chinese (zh-CN)</a>
 </p>
 
-**Cutting AI slop is real productivity.** `dislop` catches stray AI chat wrappers, unfilled placeholders, dead links, raw Markdown leaked into `.docx`/`.pptx`, Chrome PDF glyph/font issues, and canned phrasing before you publish. It runs locally on Node.js (`>= 20`, zero runtime dependencies; also available via `uvx dislop` on PyPI) with zero uploads by default.
+`dislop` is an open-source, local-first linter for what AI tools leave behind in a file: a leftover chat opener, an unfilled `[TODO]`, a dead `href="#"` link, raw `**Markdown**` leaked into a `.docx` or `.pptx`, `68%` autofit-shrunk slide text, or stock filler phrasing.
+
+The CLI and local stdio MCP (`dislop-mcp`) run offline on Node.js `>= 20` with zero runtime dependencies (and via `uvx dislop` on PyPI). Objective delivery `Defect`s exit `1` in CI, editorial `Suggestion`s stay non-blocking at exit `0`, and `dislop verify` confirms that edits keep every number, unit, link, and code span intact.
 
 ```bash
 npx --yes dislop demo
 ```
 
-- **17 Modular Packs (`npx --yes dislop check . --no-llm`)**: Organized across `core`, `modality`, and opt-in `genre` packs (`common`, `en`, `zh` covering `artifact-qa`, `prose`, `web-ui`, `slide-deck`, `tech-doc`, `essay`, `social-post`, and `wechat-im`). Objective delivery `Defect: error` items exit `1` (`--fail-on warning` includes `Defect: warning`); editorial `Suggestion`s always exit `0` so prose rules never break CI.
-- **Agent Plugins, Skills & Candidate Verifier SDK**: One-command plugin installs for Google Antigravity, Claude Code, OpenAI Codex, Cursor, Tencent WorkBuddy/CodeBuddy, and Gemini CLI, portable Skills (`npx --yes skills add dislop-ai/dislop`), local stdio MCP (`io.github.dislop-ai/dislop`) & Remote MCP (`https://dislop.com/mcp`), opt-in end-of-turn hooks (`dislop init --hooks claude|codex|cursor`), and `dislop/sdk` Best-of-N reranking (`evaluateCandidate` / `selectBestCandidate`).
-- **Safe Auto-Fix & Fact Gate (`dislop fix` + `dislop verify`)**: `dislop fix --auto` strips verified safe wrappers in one pass, and `dislop verify` compares revised drafts against originals or `git HEAD` so numbers, units, URLs, code spans, proper nouns, subject-metric bindings, and polarity stay intact. Optional semantic review runs via local Ollama (`--engine local`), BYOK (`--engine byok`), or Official Cloud (`dislop login`).
-- **Offline Benchmark Suite (`dislop-bench v3`)**: Scored with `dislop`'s own rules across `123` multimodal samples (`0/19` Defect clean and `0/34` Suggestion clean false positives), `18` prompt-injection/trust cases, `18` Fact Gate revision tasks, `8` Fact Gate adversarial/control pairs, and `4` `fix --auto` round-trips ([`benchmarks/REPORT.md`](https://github.com/dislop-ai/dislop/blob/main/benchmarks/REPORT.md)).
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dislop-ai/dislop/main/assets/demos/multimodal-tour-en-v3.gif" alt="dislop catching AI leftovers across Markdown docs, HTML web UI, and PowerPoint .pptx slides offline" width="960">
+</p>
 
-Collaborate: [Architecture](https://github.com/dislop-ai/dislop/blob/main/docs/architecture.md) · [Issues](https://github.com/dislop-ai/dislop/issues) · [Discussions](https://github.com/dislop-ai/dislop/discussions) · Contact: `hello@dislop.com`
+- **Source, Agent Plugins & CI Action**: [github.com/dislop-ai/dislop](https://github.com/dislop-ai/dislop)
+- **Try in Your Browser (Zero Upload)**: [dislop.com](https://dislop.com) ([Chinese Workbench](https://dislop.com/zh/))
+- **Report a False Positive or Submit a Sample**: [Issues](https://github.com/dislop-ai/dislop/issues/new/choose) · [Discussions](https://github.com/dislop-ai/dislop/discussions) · `hello@dislop.com`
